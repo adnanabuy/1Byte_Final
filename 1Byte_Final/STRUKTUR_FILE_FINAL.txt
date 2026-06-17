@@ -1,0 +1,22 @@
+STRUKTUR FILE YANG DIPAKAI SAJA
+
+capstone_FINAL_STABLE_USED_ONLY/
+├── tx_usrp_capstone_FINAL_STABLE_1BYTE_BPSK_POLAR_KYBER.grc
+├── rx_usrp_capstone_FINAL_STABLE_1BYTE_BPSK_POLAR_KYBER.grc
+├── kyber_ofdm_session_usrp.json
+├── v32_kyber_permutation_mapping.csv
+├── V32_KYBER_PERMUTATION_PROOF.txt
+├── set_payload_1byte_FINAL.py
+├── clean_outputs_before_FINAL_run.py
+├── verify_and_extract_exact_FINAL_NO_NUMPY.py
+├── README_RUN_FINAL_STABLE_1BYTE.txt
+├── STRUKTUR_FILE_FINAL.txt
+└── payload_samples/
+    ├── sample_text_payload_v62_1byte.txt
+    └── capstone_input.txt
+
+FILE YANG SENGAJA DIHAPUS DARI PAKET LAMA:
+- duplikat GRC v65 lama
+- output hasil uji lama
+- file debug/capture lama
+- versi V66, V67, ANYBYTE, dan WORD MODE yang belum stabil

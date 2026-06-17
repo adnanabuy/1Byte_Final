@@ -1,0 +1,16 @@
+V65 deadline Polar-byte recovery BPSK Kyber restore debug
+note=init
+symbol_index=0
+accepted=0
+rejected=0
+emitted_cycles=0
+seq_mod=1
+polar_info_len=8
+min_score=0.420
+min_gap=0.0100
+min_votes=20
+min_pilot_coh=0.320
+coverage=0/1
+last_phase=(slope,intercept,pilot_mag,residual_theta,pilot_coh,polar_peak)=[]
+last_candidates=[]
+slot 000 top 0xFF:0.00/0, 0xFE:0.00/0, 0x5D:0.00/0, 0x5C:0.00/0, 0x5B:0.00/0

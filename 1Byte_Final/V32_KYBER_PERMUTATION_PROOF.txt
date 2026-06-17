@@ -1,0 +1,20 @@
+V32 KYBER/OQS SUBCARRIER SCRAMBLING PROOF
+
+KEM mode        : liboqs
+KEM name        : ML-KEM-512
+Public key len  : 800 bytes
+Ciphertext len  : 768 bytes
+Shared secret   : 32 bytes
+SHA-256(secret) : 680760348efbd6381a8f129b65b1e5fdc98feadf3db0c0315ed66dc8cdde1c69
+Seed strategy   : sha256_first_128_bits
+Derived seed    : 138278008915078719274214944282741171709
+Subcarriers     : 48
+First perm 8    : [16, 10, 20, 22, 12, 13, 30, 46]
+First inv 8     : [27, 17, 47, 40, 18, 44, 34, 9]
+
+Interpretasi:
+- TX epy_oqs_v18_scrambler membaca perm dari kyber_ofdm_session_usrp.json.
+- RX epy_oqs_v18_descrambler membaca inv_perm dari file session yang sama.
+- Grafik TX "KYBER Proof: TX Original vs Scrambled Subcarriers" harus berbeda karena vektor BPSK logical order dipetakan ulang ke physical order berdasarkan perm di atas.
+- Grafik RX waveform/spectrum membuktikan sinyal diterima real dari USRP, bukan dummy vector lokal.
+- Grafik RX restored subcarriers menunjukkan hasil setelah inverse permutation. CRC bisa masih spike/tidak stabil karena sinkronisasi kanal real belum final.

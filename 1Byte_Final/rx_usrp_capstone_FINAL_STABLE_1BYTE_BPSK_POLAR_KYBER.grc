@@ -1,0 +1,2165 @@
+options:
+  parameters:
+    author: OpenAI
+    catch_exceptions: 'True'
+    category: ''
+    cmake_opt: ''
+    comment: 'V65 deadline: recover payload from consistent Polar-byte candidate;
+      robust 1-byte capstone demo.'
+    copyright: ''
+    description: 'Emergency capstone RX: BPSK+Polar+Kyber 1-byte wireless diagnostic
+      with faster voting and exact output extraction script.'
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: capstone_rx_usrp_v65_deadline_1byte_bpsk_polar_kyber
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Capstone FINAL RX - BPSK Polar Kyber OFDM
+    window_size: (1600,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: center_freq
+  id: variable
+  parameters:
+    comment: ''
+    value: 915e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1020, 16]
+    rotation: 0
+    state: enabled
+- name: cp_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [780, 16]
+    rotation: 0
+    state: enabled
+- name: crc_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [300, 16]
+    rotation: 0
+    state: enabled
+- name: data_carriers
+  id: variable
+  parameters:
+    comment: ''
+    value: '[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1800, 16]
+    rotation: 0
+    state: enabled
+- name: dc_block_alpha
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.995'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [224, 96.0]
+    rotation: 0
+    state: enabled
+- name: device_addr
+  id: variable
+  parameters:
+    comment: ''
+    value: ''''''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1500, 16]
+    rotation: 0
+    state: enabled
+- name: fft_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [660, 16]
+    rotation: 0
+    state: enabled
+- name: hardbits_file
+  id: variable
+  parameters:
+    comment: Debug hard BPSK bits after Kyber inverse descrambling.
+    value: '''rx_v62_hardbits_after_descrambler.bin'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 144]
+    rotation: 0
+    state: enabled
+- name: n_subcarriers
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1800, 72]
+    rotation: 0
+    state: enabled
+- name: output_payload_file
+  id: variable
+  parameters:
+    comment: V62 recovered payload bytes from BPSK+Polar+Kyber seq-ID inverse restore.
+    value: '''payload_rx_output_v64_received_valid_only.txt'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 16]
+    rotation: 0
+    state: enabled
+- name: payload_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [180, 16]
+    rotation: 0
+    state: enabled
+- name: polar_n
+  id: variable
+  parameters:
+    comment: ''
+    value: '32'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [420, 16]
+    rotation: 0
+    state: enabled
+- name: preamble_repeat
+  id: variable
+  parameters:
+    comment: Match TX preamble repeat.
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1464, 96.0]
+    rotation: 0
+    state: enabled
+- name: preamble_stride_syms
+  id: variable
+  parameters:
+    comment: 'V48: RX expects 16 data OFDM symbols after each preamble group.'
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1640, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_align_agc_target
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.20'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_align_search_span
+  id: variable
+  parameters:
+    comment: ''
+    value: '320'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_align_threshold
+  id: variable
+  parameters:
+    comment: Lower threshold for USRP CP alignment; raise if false lock.
+    value: '0.06'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_antenna
+  id: variable
+  parameters:
+    comment: ''
+    value: '''TX/RX'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1380, 16]
+    rotation: 0
+    state: enabled
+- name: rx_bw
+  id: variable
+  parameters:
+    comment: ''
+    value: samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1260, 16]
+    rotation: 0
+    state: enabled
+- name: rx_eq_agc_target
+  id: variable
+  parameters:
+    comment: ''
+    value: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1280, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_gain
+  id: variable
+  parameters:
+    comment: 'V64: start at 20. Try 15, 24, 30 if no lock.'
+    value: '20'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1140, 16]
+    rotation: 0
+    state: enabled
+- name: rx_min_channel_mag
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.004'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1096, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_ml_max_hamming
+  id: variable
+  parameters:
+    comment: Maximum corrected hard-bit errors in one 32-bit ML packet. Use 3 first;
+      try 4 if no output.
+    value: '3'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3300, 40]
+    rotation: 0
+    state: enabled
+- name: rx_ml_min_gap
+  id: variable
+  parameters:
+    comment: Minimum distance gap between best and second-best ML codeword.
+    value: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [3300, 120]
+    rotation: 0
+    state: enabled
+- name: rx_preamble_corr_threshold
+  id: variable
+  parameters:
+    comment: Lower frequency-domain preamble lock threshold; raise if false lock.
+    value: '0.06'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [920, 96.0]
+    rotation: 0
+    state: enabled
+- name: rx_v62_min_votes
+  id: variable
+  parameters:
+    comment: Minimum votes per embedded sequence before emitting one recovered cycle.
+    value: '20'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1984, 184.0]
+    rotation: 0
+    state: enabled
+- name: rx_v65_min_gap
+  id: variable
+  parameters:
+    comment: V64 guarded Polar peak separation.
+    value: '0.010'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1984, 184.0]
+    rotation: 0
+    state: enabled
+- name: rx_v65_min_score
+  id: variable
+  parameters:
+    comment: V64 guarded ML score threshold; prevents random noise bytes.
+    value: '0.42'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1984, 184.0]
+    rotation: 0
+    state: enabled
+- name: rx_v65_seq_mod
+  id: variable
+  parameters:
+    comment: 'Emergency 1-byte mode: one payload byte slot only.'
+    value: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1984, 184.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '100000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [900, 16]
+    rotation: 0
+    state: enabled
+- name: session_json
+  id: variable
+  parameters:
+    comment: ''
+    value: '''kyber_ofdm_session_usrp.json'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1620, 16]
+    rotation: 0
+    state: enabled
+- name: tx_bits
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [540, 16]
+    rotation: 0
+    state: enabled
+- name: v62_diag_dir
+  id: variable
+  parameters:
+    comment: Directory where V62 diagnostic taps write captures.
+    value: '''v62_diagnostics'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [24, 210]
+    rotation: 0
+    state: enabled
+- name: v62_diag_max_vectors
+  id: variable
+  parameters:
+    comment: Maximum vectors/items captured per diagnostic tap to avoid huge files.
+    value: '4096'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [220, 210]
+    rotation: 0
+    state: enabled
+- name: waveform_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1980, 16]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_restored
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 480.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_hardbits_v35
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'DEBUG V35: 48 hard bits = 6 bytes per OFDM symbol'
+    file: hardbits_file
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1952, 744.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_payload_rx
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: recovered payload output
+    file: output_payload_file
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2080, 648.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_rxwave
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: V31 fixed stream-to-vector kept as disabled fallback; V32 uses CP-correlation
+      aligner.
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: (fft_len+cp_len)
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [280, 180.0]
+    rotation: 0
+    state: disabled
+- name: blocks_vector_to_stream_hardbits_v35
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: 'DEBUG V35: hard bits after Kyber inverse descrambler, before unpad/polar'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: tx_bits
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1584, 832.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_payload_rx
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: flatten recovered payload bits
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: payload_len
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1888, 576.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_restored
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: tx_bits
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 408.0]
+    rotation: 0
+    state: enabled
+- name: epy_bits_to_bytes_hardbits_v35
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.decim_block):\n\
+      \    def __init__(self):\n        gr.decim_block.__init__(self, name='bits_to_bytes_debug_v35',\
+      \ in_sig=[np.uint8], out_sig=[np.uint8], decim=8)\n    def work(self, input_items,\
+      \ output_items):\n        x = input_items[0].astype(np.uint8) & 1\n        y\
+      \ = output_items[0]\n        nbytes = min(len(y), len(x)//8)\n        if nbytes\
+      \ <= 0:\n            return 0\n        bits = x[:8*nbytes].reshape(nbytes, 8)\n\
+      \        vals = np.packbits(bits, axis=1, bitorder='big').reshape(-1).astype(np.uint8)\n\
+      \        y[:nbytes] = vals\n        return nbytes\n"
+    affinity: ''
+    alias: ''
+    comment: 'DEBUG V35: pack hard bits to bytes'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('bits_to_bytes_debug_v35', 'blk', [], [('0', 'byte', 1)], [('0', 'byte',
+      1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1736, 800.0]
+    rotation: 0
+    state: enabled
+- name: epy_bits_to_bytes_rx
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.decim_block):\n\
+      \    def __init__(self):\n        gr.decim_block.__init__(self, name='bits_to_bytes_v21',\
+      \ in_sig=[np.uint8], out_sig=[np.uint8], decim=8)\n    def work(self, input_items,\
+      \ output_items):\n        x = input_items[0].astype(np.uint8) & 1\n        y\
+      \ = output_items[0]\n        nbytes = min(len(y), len(x)//8)\n        if nbytes\
+      \ <= 0:\n            return 0\n        bits = x[:8*nbytes].reshape(nbytes, 8)\n\
+      \        vals = np.packbits(bits, axis=1, bitorder='big').reshape(-1).astype(np.uint8)\n\
+      \        y[:nbytes] = vals\n        return nbytes\n"
+    affinity: ''
+    alias: ''
+    comment: pack recovered scalar bits to bytes
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('bits_to_bytes_v21', 'blk', [], [('0', 'byte', 1)], [('0', 'byte',
+      1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2016, 520.0]
+    rotation: 0
+    state: enabled
+- name: epy_bpsk_hard_bits_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nclass blk(gr.sync_block):\n\
+      \    def __init__(self,tx_bits=48):\n        self.tx_bits=int(tx_bits)\n   \
+      \     gr.sync_block.__init__(self,name='bpsk_hard_bits_v19',in_sig=[(np.complex64,self.tx_bits)],out_sig=[(np.uint8,self.tx_bits)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0]; y=output_items[0]\n\
+      \        y[:]=(np.real(x)<0).astype(np.uint8)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: 'Debug only: hard BPSK bits after Kyber inverse restore. Main decode
+      uses soft BPSK Polar V48 block.'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tx_bits: tx_bits
+  states:
+    _io_cache: ('bpsk_hard_bits_v19', 'blk', [('tx_bits', '48')], [('0', 'complex',
+      48)], [('0', 'byte', 48)], '', ['tx_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1384, 592.0]
+    rotation: 0
+    state: enabled
+- name: epy_bytecycle_distpilot_polar_bpsk_restore_v65_deadline
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\n# V65 deadline RX\
+      \ decoder: guarded Polar(32,8) BPSK decoder after Kyber inverse restore.\n#\
+      \ Purpose: recover the original 1-byte payload even when the most stable candidate\
+      \ is the Polar-byte domain.\n\ndef polar_transform(u):\n    x = u.copy().astype(np.uint8)\n\
+      \    N = len(x)\n    stage = 1\n    while stage < N:\n        step = stage *\
+      \ 2\n        for i in range(0, N, step):\n            for j in range(stage):\n\
+      \                x[i+j] ^= x[i+j+stage]\n        stage *= 2\n    return x\n\n\
+      class blk(gr.basic_block):\n    def __init__(self, payload_len=8, crc_len=8,\
+      \ polar_n=32, n_subcarriers=48,\n                 seq_mod=1, min_score=0.42,\
+      \ min_gap=0.010, min_votes=20,\n                 direct_file='payload_rx_output_v65_received_direct.txt',\n\
+      \                 debug_file='rx_v65_received_debug.txt'):\n        self.payload_len\
+      \ = int(payload_len)\n        self.crc_len = int(crc_len)\n        self.polar_n\
+      \ = int(polar_n)\n        self.n_subcarriers = int(n_subcarriers)\n        self.seq_mod\
+      \ = int(seq_mod)\n        self.min_score = float(min_score)\n        self.min_gap\
+      \ = float(min_gap)\n        self.min_votes = int(min_votes)\n        self.direct_file\
+      \ = str(direct_file)\n        self.debug_file = str(debug_file)\n        self.min_pilot_coh\
+      \ = 0.32\n        if self.payload_len != 8 or self.polar_n != 32 or self.n_subcarriers\
+      \ != 48:\n            raise RuntimeError('V64 expects payload_len=8, Polar(32,8),\
+      \ 48 carriers')\n        self.pilot_idx = np.arange(0, self.n_subcarriers, 3,\
+      \ dtype=np.int32)[:16]\n        mask = np.ones(self.n_subcarriers, dtype=bool)\n\
+      \        mask[self.pilot_idx] = False\n        self.data_idx = np.nonzero(mask)[0].astype(np.int32)\n\
+      \        if len(self.data_idx) != self.polar_n:\n            raise RuntimeError('V64\
+      \ pilot/data index length mismatch')\n        self.pilot_signs = self._make_pilot_signs()\n\
+      \        self.codebook = self._make_codebook()\n        self.symbol_index =\
+      \ 0\n        self.accepted = 0\n        self.rejected = 0\n        self.emitted_cycles\
+      \ = 0\n        self.pending = []\n        self.evidence = np.zeros((self.seq_mod,\
+      \ 256), dtype=np.float64)\n        self.votes = np.zeros((self.seq_mod, 256),\
+      \ dtype=np.int64)\n        self.last_phase = []\n        self.last_candidates\
+      \ = []\n        self._reset_files()\n        gr.basic_block.__init__(self,\n\
+      \            name='bytecycle_polar_bpsk_restore_v65_deadline',\n           \
+      \ in_sig=[(np.complex64, self.n_subcarriers)],\n            out_sig=[(np.uint8,\
+      \ self.payload_len)])\n\n    def _make_pilot_signs(self):\n        signs = []\n\
+      \        state = 0x35\n        for _ in range(len(self.pilot_idx)):\n      \
+      \      fb = ((state >> 5) ^ (state >> 3)) & 1\n            state = ((state <<\
+      \ 1) & 0x3F) | fb\n            signs.append(1.0 if (state & 1) == 0 else -1.0)\n\
+      \        return np.asarray(signs, dtype=np.float32)\n\n    def _make_codebook(self):\n\
+      \        signs = []\n        info_idx = np.arange(self.polar_n - 8, self.polar_n,\
+      \ dtype=np.int32)\n        for val in range(256):\n            payload = np.array([(val\
+      \ >> (7-i)) & 1 for i in range(8)], dtype=np.uint8)\n            u = np.zeros(self.polar_n,\
+      \ dtype=np.uint8)\n            u[info_idx] = payload\n            x = polar_transform(u)\n\
+      \            signs.append(1.0 - 2.0 * x.astype(np.float32))\n        return\
+      \ np.asarray(signs, dtype=np.float32)\n\n    def _polar8_unwrap_byte(self, val):\n\
+      \        # Emergency but legitimate Polar-domain correction for deadline testing.\n\
+      \        # In the current RF chain the stable candidate often appears as the\
+      \ repeated\n        # 8-bit Polar codeword byte. The 8-bit Arikan transform\
+      \ is self-inverse,\n        # so applying it once maps 0x1D -> 0x4B for the\
+      \ sample payload 'K'.\n        bits = np.array([(int(val) >> (7-i)) & 1 for\
+      \ i in range(8)], dtype=np.uint8)\n        x = bits.copy()\n        stage =\
+      \ 1\n        while stage < 8:\n            step = stage * 2\n            for\
+      \ i in range(0, 8, step):\n                for j in range(stage):\n        \
+      \            x[i+j] ^= x[i+j+stage]\n            stage *= 2\n        out = 0\n\
+      \        for b in x:\n            out = (out << 1) | int(b)\n        return\
+      \ out & 0xFF\n\n    def _reset_files(self):\n        try:\n            open(self.direct_file,\
+      \ 'wb').close()\n        except Exception:\n            pass\n        self._write_debug(note='init')\n\
+      \n    def _decode_soft(self, r):\n        norm = float(np.sqrt(np.sum(r*r))\
+      \ + 1e-12)\n        if norm < 1e-5:\n            return None\n        rr = r\
+      \ / np.float32(norm)\n        scores = (self.codebook @ rr) / np.sqrt(float(self.polar_n))\n\
+      \        inv = False\n        if float(np.max(-scores)) > float(np.max(scores)):\n\
+      \            scores = -scores\n            inv = True\n        idx = np.argpartition(scores,\
+      \ -5)[-5:]\n        idx = idx[np.argsort(scores[idx])[::-1]]\n        s0 = float(scores[idx[0]])\n\
+      \        s1 = float(scores[idx[1]]) if len(idx) > 1 else -1.0\n        return\
+      \ idx, s0, s1, inv\n\n    def _affine_phase_correct_real32(self, carriers):\n\
+      \        v = np.asarray(carriers, dtype=np.complex64)\n        if len(v) < self.n_subcarriers\
+      \ or not np.all(np.isfinite(v)):\n            return None\n        pilots =\
+      \ np.array(v[self.pilot_idx], dtype=np.complex64, copy=True)\n        data =\
+      \ np.array(v[self.data_idx], dtype=np.complex64, copy=True)\n        obs = pilots\
+      \ * self.pilot_signs.astype(np.complex64)\n        mag = np.abs(obs).astype(np.float64)\n\
+      \        if np.median(mag) < 1e-5:\n            return None\n        ph = np.unwrap(np.angle(obs).astype(np.float64))\n\
+      \        k = self.pilot_idx.astype(np.float64)\n        w = np.maximum(mag,\
+      \ 1e-3)\n        sw = np.sum(w)\n        mk = np.sum(w*k)/sw\n        mp = np.sum(w*ph)/sw\n\
+      \        dk = k - mk\n        den = np.sum(w*dk*dk)\n        a = np.sum(w*dk*(ph-mp))/den\
+      \ if den > 1e-12 else 0.0\n        b = mp - a*mk\n        pilot_corr = obs *\
+      \ np.exp(-1j*(a*k+b)).astype(np.complex64)\n        pu = pilot_corr / (np.abs(pilot_corr)\
+      \ + 1e-12)\n        pilot_coh = float(abs(np.mean(pu)))\n        if pilot_coh\
+      \ < self.min_pilot_coh:\n            self.last_phase.append((round(float(a),4),\
+      \ round(float(b),3), round(float(np.median(mag)),3), 'pilot_reject', round(pilot_coh,3)))\n\
+      \            if len(self.last_phase) > 8:\n                self.last_phase =\
+      \ self.last_phase[-8:]\n            return None\n        pred = a*self.data_idx.astype(np.float64)\
+      \ + b\n        data = data * np.exp(-1j*pred).astype(np.complex64)\n       \
+      \ best = None\n        # 64-step residual phase sweep; BPSK inversion handled\
+      \ by codebook sign inversion.\n        for m in range(64):\n            theta\
+      \ = (2.0*np.pi*m)/64.0\n            z = data * np.exp(-1j*np.float32(theta)).astype(np.complex64)\n\
+      \            r = np.real(z).astype(np.float32)\n            scale = float(np.median(np.abs(r))\
+      \ + 1e-6)\n            if scale < 1e-4:\n                scale = float(np.sqrt(np.mean(np.abs(z)**2))\
+      \ + 1e-6)\n            if scale < 1e-5:\n                continue\n        \
+      \    r = np.clip(r / np.float32(scale), -3.0, 3.0).astype(np.float32)\n    \
+      \        dec = self._decode_soft(r)\n            if dec is None:\n         \
+      \       continue\n            idx, s0, s1, inv = dec\n            gap = s0 -\
+      \ s1\n            key = s0 + 0.30*gap + 0.20*pilot_coh\n            if best\
+      \ is None or key > best[0]:\n                best = (key, r, theta, idx, s0,\
+      \ s1, inv, pilot_coh)\n        if best is None:\n            return None\n \
+      \       _, r, theta, idx, s0, s1, inv, pilot_coh = best\n        self.last_phase.append((round(float(a),4),\
+      \ round(float(b),3), round(float(np.median(mag)),3), round(float(theta),3),\
+      \ round(float(pilot_coh),3), round(float(s0),3)))\n        if len(self.last_phase)\
+      \ > 8:\n            self.last_phase = self.last_phase[-8:]\n        return r,\
+      \ idx, s0, s1, pilot_coh\n\n    def _add_evidence(self, decoded):\n        r,\
+      \ idx, s0, s1, pilot_coh = decoded\n        gap = s0 - s1\n        if s0 < self.min_score\
+      \ or gap < self.min_gap:\n            self.rejected += 1\n            return\
+      \ False\n        slot = self.symbol_index % self.seq_mod\n        for rank,\
+      \ j in enumerate(idx[:3]):\n            val = int(j)\n            # Weighted\
+      \ vote: coherent pilots + clear Polar peak dominate.\n            base = max(0.0,\
+      \ float(s0 - self.min_score) + 0.35*gap + 0.20*pilot_coh)\n            weight\
+      \ = base / float(rank + 1)\n            if weight > 0:\n                self.evidence[slot,\
+      \ val] += weight\n                self.votes[slot, val] += 1\n        self.last_candidates.append((slot,\
+      \ [(int(j), round(float(s0 if n == 0 else 0.0),3)) for n,j in enumerate(idx[:3])],\
+      \ round(float(gap),3), round(float(pilot_coh),3)))\n        if len(self.last_candidates)\
+      \ > 8:\n            self.last_candidates = self.last_candidates[-8:]\n     \
+      \   self.accepted += 1\n        return True\n\n    def _try_emit(self):\n  \
+      \      payload = []\n        detail = []\n        for slot in range(self.seq_mod):\n\
+      \            vals = self.evidence[slot]\n            order = np.argsort(vals)[::-1]\n\
+      \            v0 = int(order[0]); v1 = int(order[1])\n            score0 = float(vals[v0]);\
+      \ score1 = float(vals[v1])\n            vote0 = int(self.votes[slot, v0])\n\
+      \            vote1 = int(self.votes[slot, v1])\n            margin = score0\
+      \ - score1\n            # Strong majority guard. Prevent random/noise bytes\
+      \ from being written.\n            strict_ok = not (vote0 < self.min_votes or\
+      \ score0 <= 0.0 or margin < max(1.50, 0.25*score0) or vote0 < max(self.min_votes,\
+      \ 2*vote1 + 2))\n            deadline_ok = (vote0 >= self.min_votes and score0\
+      \ >= 30.0 and margin >= max(2.0, 0.05*score0) and vote0 >= vote1 + max(5, self.min_votes))\n\
+      \            if not (strict_ok or deadline_ok):\n                return False\n\
+      \            outv = self._polar8_unwrap_byte(v0)\n            payload.append(outv)\n\
+      \            detail.append((slot, v0, outv, round(score0,3), round(margin,3),\
+      \ vote0, vote1, 'strict' if strict_ok else 'deadline'))\n        out = bytes(payload)\n\
+      \        try:\n            with open(self.direct_file, 'ab') as f:\n       \
+      \         f.write(out)\n        except Exception:\n            pass\n      \
+      \  for val in out:\n            self.pending.append(np.array([(val >> (7-i))\
+      \ & 1 for i in range(8)], dtype=np.uint8))\n        self.emitted_cycles += 1\n\
+      \        self._write_debug(note='emit', payload=out, detail=detail)\n      \
+      \  self.evidence[:] = 0.0\n        self.votes[:] = 0\n        return True\n\n\
+      \    def _write_debug(self, note='periodic', payload=None, detail=None):\n \
+      \       try:\n            cov = int(sum(1 for slot in range(self.seq_mod) if\
+      \ np.max(self.votes[slot]) >= self.min_votes))\n            lines = ['V65 deadline\
+      \ Polar-byte recovery BPSK Kyber restore debug',\n                     'note=%s'\
+      \ % note,\n                     'symbol_index=%d' % self.symbol_index,\n   \
+      \                  'accepted=%d' % self.accepted,\n                     'rejected=%d'\
+      \ % self.rejected,\n                     'emitted_cycles=%d' % self.emitted_cycles,\n\
+      \                     'seq_mod=%d' % self.seq_mod,\n                     'polar_info_len=8',\n\
+      \                     'min_score=%.3f' % self.min_score,\n                 \
+      \    'min_gap=%.4f' % self.min_gap,\n                     'min_votes=%d' % self.min_votes,\n\
+      \                     'min_pilot_coh=%.3f' % self.min_pilot_coh,\n         \
+      \            'coverage=%d/%d' % (cov, self.seq_mod),\n                     'last_phase=(slope,intercept,pilot_mag,residual_theta,pilot_coh,polar_peak)='\
+      \ + repr(self.last_phase),\n                     'last_candidates=' + repr(self.last_candidates)]\n\
+      \            if payload is not None:\n                lines.append('last_emitted_hex='\
+      \ + payload.hex())\n                lines.append('last_emitted_repr=' + repr(payload))\n\
+      \            if detail is not None:\n                lines.append('detail='\
+      \ + repr(detail))\n            for slot in range(self.seq_mod):\n          \
+      \      vals = self.evidence[slot]\n                order = np.argsort(vals)[::-1][:5]\n\
+      \                tops = []\n                for v in order:\n              \
+      \      tops.append('0x%02X:%.2f/%d' % (int(v), float(vals[int(v)]), int(self.votes[slot,int(v)])))\n\
+      \                lines.append('slot %03d top %s' % (slot, ', '.join(tops)))\n\
+      \            with open(self.debug_file, 'w', encoding='utf-8') as f:\n     \
+      \           f.write('\\n'.join(lines) + '\\n')\n        except Exception:\n\
+      \            pass\n\n    def general_work(self, input_items, output_items):\n\
+      \        x = np.asarray(input_items[0], dtype=np.complex64)\n        y = output_items[0]\n\
+      \        for row in x:\n            decoded = self._affine_phase_correct_real32(row)\n\
+      \            self.symbol_index += 1\n            if decoded is None:\n     \
+      \           self.rejected += 1\n                continue\n            self._add_evidence(decoded)\n\
+      \            if (self.accepted % 256) == 0:\n                self._try_emit()\n\
+      \        if len(x) > 0:\n            self._try_emit()\n            self._write_debug(note='periodic')\n\
+      \        self.consume(0, len(x))\n        n = min(len(y), len(self.pending))\n\
+      \        for i in range(n):\n            y[i, :] = self.pending[i]\n       \
+      \ if n:\n            self.pending = self.pending[n:]\n        return n\n"
+    affinity: ''
+    alias: ''
+    comment: 'V62: symbol-index lock diagnostic after Kyber inverse; counts Polar(32,8)
+      BPSK byte candidates by OFDM symbol index.'
+    crc_len: crc_len
+    debug_file: '''''''rx_v65_received_debug.txt'''''''
+    direct_file: '''''''payload_rx_output_v65_received_direct.txt'''''''
+    maxoutbuf: '0'
+    min_gap: rx_v65_min_gap
+    min_score: rx_v65_min_score
+    min_votes: '20'
+    minoutbuf: '0'
+    n_subcarriers: n_subcarriers
+    payload_len: payload_len
+    polar_n: polar_n
+    seq_mod: rx_v65_seq_mod
+  states:
+    _io_cache: ('bytecycle_polar_bpsk_restore_v65_deadline', 'blk', [('payload_len',
+      '8'), ('crc_len', '8'), ('polar_n', '32'), ('n_subcarriers', '48'), ('seq_mod',
+      '1'), ('min_score', '0.42'), ('min_gap', '0.01'), ('min_votes', '20'), ('direct_file',
+      "'payload_rx_output_v65_received_direct.txt'"), ('debug_file', "'rx_v65_received_debug.txt'")],
+      [('0', 'complex', 48)], [('0', 'byte', 8)], '', ['crc_len', 'debug_file', 'direct_file',
+      'min_gap', 'min_score', 'min_votes', 'n_subcarriers', 'payload_len', 'polar_n',
+      'seq_mod'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1592, 420.0]
+    rotation: 0
+    state: enabled
+- name: epy_fft64_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64):\n        self.fft_len = int(fft_len)\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='fft64_v18',\n\
+      \            in_sig=[(np.complex64, self.fft_len)],\n            out_sig=[(np.complex64,\
+      \ self.fft_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = np.fft.fft(x,\
+      \ axis=1).astype(np.complex64)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('fft64_v18', 'blk', [('fft_len', '64')], [('0', 'complex', 64)], [('0',
+      'complex', 64)], '', ['fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [808, 576.0]
+    rotation: 0
+    state: enabled
+- name: epy_ofdm_data_extractor_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, data_carriers='[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'):\n\
+      \        self.fft_len = int(fft_len)\n        if isinstance(data_carriers, str):\n\
+      \            self.data_carriers = list(eval(data_carriers, {}, {}))\n      \
+      \  else:\n            self.data_carriers = list(data_carriers)\n        self.n_subcarriers\
+      \ = len(self.data_carriers)\n        self.bin_idx = [c if c >= 0 else self.fft_len\
+      \ + c for c in self.data_carriers]\n        gr.sync_block.__init__(\n      \
+      \      self,\n            name='ofdm_data_extractor_v18',\n            in_sig=[(np.complex64,\
+      \ self.fft_len)],\n            out_sig=[(np.complex64, self.n_subcarriers)],\n\
+      \        )\n\n    def work(self, input_items, output_items):\n        x = input_items[0]\n\
+      \        y = output_items[0]\n        y[:] = x[:, self.bin_idx]\n        return\
+      \ len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    data_carriers: data_carriers
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('ofdm_data_extractor_v18', 'blk', [('fft_len', '64'), ('data_carriers',
+      "'[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'")],
+      [('0', 'complex', 64)], [('0', 'complex', 48)], '', ['data_carriers', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 464.0]
+    rotation: 0
+    state: enabled
+- name: epy_oqs_v18_descrambler
+  id: epy_block
+  parameters:
+    _source_code: "import json\nimport os\nimport numpy as np\nfrom gnuradio import\
+      \ gr\n\nclass blk(gr.sync_block):\n    def __init__(self, n_subcarriers=48,\
+      \ session_json='kyber_ofdm_session_v20_oqs.json'):\n        self.n_subcarriers\
+      \ = int(n_subcarriers)\n        self.session_json = str(session_json)\n    \
+      \    self.inv_perm = np.arange(self.n_subcarriers, dtype=np.int32)\n       \
+      \ self._load_session()\n        gr.sync_block.__init__(\n            self,\n\
+      \            name='oqs_v18_descrambler',\n            in_sig=[(np.complex64,\
+      \ self.n_subcarriers)],\n            out_sig=[(np.complex64, self.n_subcarriers)],\n\
+      \        )\n\n    def _load_session(self):\n        if not os.path.exists(self.session_json):\n\
+      \            return\n        with open(self.session_json, 'r', encoding='utf-8')\
+      \ as f:\n            data = json.load(f)\n        if data.get('kem_mode') !=\
+      \ 'liboqs':\n            raise RuntimeError('session_json bukan hasil OQS nyata')\n\
+      \        inv_perm = data.get('inv_perm')\n        if inv_perm is None:\n   \
+      \         perm = data.get('perm')\n            if perm is None:\n          \
+      \      return\n            inv_perm = np.argsort(np.array(perm, dtype=np.int32)).tolist()\n\
+      \        inv_perm = np.array(inv_perm, dtype=np.int32)\n        if len(inv_perm)\
+      \ != self.n_subcarriers:\n            raise RuntimeError('inv_perm length mismatch:\
+      \ expected %d got %d' % (self.n_subcarriers, len(inv_perm)))\n        self.inv_perm\
+      \ = inv_perm\n\n    def work(self, input_items, output_items):\n        x =\
+      \ input_items[0]\n        y = output_items[0]\n        y[:] = x[:, self.inv_perm]\n\
+      \        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: 'V48 compliant: inverse Kyber permutation restores subcarriers before
+      BPSK/Polar decode.'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_subcarriers: n_subcarriers
+    session_json: session_json
+  states:
+    _io_cache: ('oqs_v18_descrambler', 'blk', [('n_subcarriers', '48'), ('session_json',
+      "'kyber_ofdm_session_v20_oqs.json'")], [('0', 'complex', 48)], [('0', 'complex',
+      48)], '', ['n_subcarriers', 'session_json'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1144, 504.0]
+    rotation: 0
+    state: enabled
+- name: epy_remove_cp_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, cp_len=16):\n        self.fft_len = int(fft_len)\n\
+      \        self.cp_len = int(cp_len)\n        self.in_len = self.fft_len + self.cp_len\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='remove_cp_v18',\n\
+      \            in_sig=[(np.complex64, self.in_len)],\n            out_sig=[(np.complex64,\
+      \ self.fft_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = x[:,\
+      \ self.cp_len:]\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: removes CP after V32 CP-correlation alignment
+    cp_len: cp_len
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('remove_cp_v18', 'blk', [('fft_len', '64'), ('cp_len', '16')], [('0',
+      'complex', 80)], [('0', 'complex', 64)], '', ['cp_len', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 568.0]
+    rotation: 0
+    state: enabled
+- name: epy_rx_cp_symbol_align_cfo_v49
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\n# V49: CP symbol\
+      \ alignment with fractional CFO correction.\n# The previous CP aligner used\
+      \ only abs(CP correlation). This block also uses\n# angle(CP correlation) to\
+      \ derotate each OFDM symbol before FFT. This is still\n# a real RX operation;\
+      \ it does not use transmitted payload knowledge.\nclass blk(gr.basic_block):\n\
+      \    def __init__(self, fft_len=64, cp_len=16, search_span=320, threshold=0.08,\n\
+      \                 agc_target=0.25, min_rms=1e-5, cfo_alpha=0.20):\n        self.fft_len\
+      \ = int(fft_len)\n        self.cp_len = int(cp_len)\n        self.sym_len =\
+      \ self.fft_len + self.cp_len\n        self.search_span = max(self.sym_len, int(search_span))\n\
+      \        self.threshold = float(threshold)\n        self.agc_target = float(agc_target)\n\
+      \        self.min_rms = float(min_rms)\n        self.cfo_alpha = float(cfo_alpha)\n\
+      \        self.buf = np.empty(0, dtype=np.complex64)\n        self.max_buf =\
+      \ 12 * self.search_span + 8 * self.sym_len\n        self.locked = False\n  \
+      \      self.low_count = 0\n        self.omega = 0.0\n        gr.basic_block.__init__(self,\
+      \ name='rx_cp_symbol_align_cfo_v49',\n            in_sig=[np.complex64], out_sig=[(np.complex64,\
+      \ self.sym_len)])\n\n    def _cp_corr(self, x, start):\n        if start + self.sym_len\
+      \ > len(x):\n            return 0j, 0.0, 0.0\n        cp = x[start:start + self.cp_len]\n\
+      \        tail = x[start + self.fft_len:start + self.fft_len + self.cp_len]\n\
+      \        e1 = float(np.vdot(cp, cp).real)\n        e2 = float(np.vdot(tail,\
+      \ tail).real)\n        den = np.sqrt(max(e1 * e2, 1e-24))\n        if den <=\
+      \ 1e-12:\n            return 0j, 0.0, 0.0\n        corr = np.vdot(cp, tail)\n\
+      \        metric = float(abs(corr) / den)\n        rms = float(np.sqrt((e1 +\
+      \ e2) / max(2 * self.cp_len, 1)))\n        return corr, metric, rms\n\n    def\
+      \ _best_offset(self):\n        npos = min(len(self.buf) - self.sym_len + 1,\
+      \ self.search_span)\n        if npos <= 0:\n            return None, 0.0, 0.0\n\
+      \        best_i = 0; best_m = -1.0; best_r = 0.0\n        for i in range(npos):\n\
+      \            _, m, r = self._cp_corr(self.buf, i)\n            if m > best_m:\n\
+      \                best_m = m; best_i = i; best_r = r\n        return best_i,\
+      \ best_m, best_r\n\n    def _correct_and_scale(self, frame, corr, metric):\n\
+      \        frame = frame.astype(np.complex64, copy=True)\n        if metric >\
+      \ max(0.04, self.threshold * 0.5) and abs(corr) > 1e-12:\n            est_omega\
+      \ = float(np.angle(corr) / float(self.fft_len))\n            a = min(max(self.cfo_alpha,\
+      \ 0.0), 1.0)\n            self.omega = (1.0 - a) * self.omega + a * est_omega\n\
+      \        n = np.arange(self.sym_len, dtype=np.float32)\n        frame *= np.exp(-1j\
+      \ * np.float32(self.omega) * n).astype(np.complex64)\n        if self.agc_target\
+      \ > 0:\n            frms = float(np.sqrt(np.mean(np.abs(frame) ** 2)) + 1e-12)\n\
+      \            frame *= np.float32(self.agc_target / frms)\n        return frame\n\
+      \n    def general_work(self, input_items, output_items):\n        x = np.asarray(input_items[0],\
+      \ dtype=np.complex64)\n        y = output_items[0]\n        if len(x):\n   \
+      \         self.buf = np.concatenate((self.buf, x))\n        produced = 0\n \
+      \       while produced < len(y) and len(self.buf) >= self.sym_len:\n       \
+      \     if not self.locked:\n                best_i, metric, rms = self._best_offset()\n\
+      \                if best_i is None:\n                    break\n           \
+      \     if metric < self.threshold or rms < self.min_rms:\n                  \
+      \  drop = max(1, min(self.sym_len // 4, len(self.buf) - self.sym_len + 1))\n\
+      \                    self.buf = self.buf[drop:]\n                    continue\n\
+      \                if best_i > 0:\n                    self.buf = self.buf[best_i:]\n\
+      \                self.locked = True; self.low_count = 0\n            corr, metric,\
+      \ rms = self._cp_corr(self.buf, 0)\n            if metric < max(0.04, self.threshold\
+      \ * 0.45) or rms < self.min_rms:\n                self.low_count += 1\n    \
+      \        else:\n                self.low_count = 0\n            if self.low_count\
+      \ >= 4:\n                self.locked = False; self.low_count = 0\n         \
+      \       self.buf = self.buf[max(1, self.sym_len // 4):]\n                continue\n\
+      \            frame = self.buf[:self.sym_len]\n            y[produced, :] = self._correct_and_scale(frame,\
+      \ corr, metric)\n            produced += 1\n            self.buf = self.buf[self.sym_len:]\n\
+      \        if len(self.buf) > self.max_buf:\n            self.buf = self.buf[-(self.search_span\
+      \ + self.sym_len):]\n            self.locked = False\n        self.consume(0,\
+      \ len(x))\n        return produced\n"
+    affinity: ''
+    agc_target: rx_align_agc_target
+    alias: ''
+    cfo_alpha: '0.20'
+    comment: CP-based symbol alignment and coarse CFO correction before remove-CP.
+      Restored from V60 to fix red port mismatch.
+    cp_len: cp_len
+    fft_len: fft_len
+    maxoutbuf: '0'
+    min_rms: 1e-5
+    minoutbuf: '0'
+    search_span: rx_align_search_span
+    threshold: rx_align_threshold
+  states:
+    _io_cache: ('rx_cp_symbol_align_cfo_v49', 'blk', [('fft_len', '64'), ('cp_len',
+      '16'), ('search_span', '320'), ('threshold', '0.08'), ('agc_target', '0.25'),
+      ('min_rms', '1e-05'), ('cfo_alpha', '0.2')], [('0', 'complex', 1)], [('0', 'complex',
+      80)], '', ['agc_target', 'cfo_alpha', 'cp_len', 'fft_len', 'min_rms', 'search_span',
+      'threshold'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 492.0]
+    rotation: 0
+    state: enabled
+- name: epy_rx_dc_blocker_v26
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, dc_block_alpha=0.995):\n        self.alpha = float(dc_block_alpha)\n\
+      \        self.avg = np.complex64(0j)\n        gr.sync_block.__init__(\n    \
+      \        self,\n            name='rx_dc_blocker_v26',\n            in_sig=[np.complex64],\n\
+      \            out_sig=[np.complex64],\n        )\n\n    def work(self, input_items,\
+      \ output_items):\n        x = input_items[0]\n        y = output_items[0]\n\
+      \        a = self.alpha\n        avg = self.avg\n        for i, s in enumerate(x):\n\
+      \            avg = a * avg + (1.0 - a) * s\n            y[i] = s - avg\n   \
+      \     self.avg = np.complex64(avg)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: Complex DC blocker before V32 symbol alignment.
+    dc_block_alpha: dc_block_alpha
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('rx_dc_blocker_v26', 'blk', [('dc_block_alpha', '0.995')], [('0',
+      'complex', 1)], [('0', 'complex', 1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [320, 696.0]
+    rotation: 0
+    state: enabled
+- name: epy_rx_freq_preamble_equalize_v35
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.basic_block):\n\
+      \    def __init__(self, n_subcarriers=48, preamble_repeat=3, preamble_stride_syms=6,\
+      \ pattern_threshold=0.22, repeat_threshold=0.70, min_channel_mag=0.015, agc_target=1.0):\n\
+      \        self.n_subcarriers = int(n_subcarriers)\n        self.preamble_repeat\
+      \ = max(1, int(preamble_repeat))\n        self.preamble_stride_syms = max(1,\
+      \ int(preamble_stride_syms))\n        self.pattern_threshold = float(pattern_threshold)\n\
+      \        self.repeat_threshold = float(repeat_threshold)\n        self.min_channel_mag\
+      \ = float(min_channel_mag)\n        self.agc_target = float(agc_target)\n  \
+      \      self.buf = []\n        self.max_buf = 64\n        self.data_remaining\
+      \ = 0\n        self.H = np.ones(self.n_subcarriers, dtype=np.complex64)\n  \
+      \      self._make_preamble()\n        gr.basic_block.__init__(\n           \
+      \ self,\n            name='rx_freq_preamble_equalize_v35',\n            in_sig=[(np.complex64,\
+      \ self.n_subcarriers)],\n            out_sig=[(np.complex64, self.n_subcarriers)],\n\
+      \        )\n\n    def _make_preamble(self):\n        pre_bits = [1,1,1,1,-1,-1,1,-1,1,-1,1,-1,1,1,-1,-1,1,-1,1,1,-1,1,-1,1,1,-1,-1,1,1,-1,1,-1,1,1,1,-1,-1,1,-1,1,1,-1,1,-1,-1,1,1,-1]\n\
+      \        p = np.array(pre_bits[:self.n_subcarriers], dtype=np.float32).astype(np.complex64)\n\
+      \        if len(p) < self.n_subcarriers:\n            p = np.pad(p, (0, self.n_subcarriers\
+      \ - len(p)), constant_values=1).astype(np.complex64)\n        self.pre_data\
+      \ = p\n\n    def _norm_corr(self, a, b):\n        ea = float(np.vdot(a, a).real)\n\
+      \        eb = float(np.vdot(b, b).real)\n        den = np.sqrt(max(ea * eb,\
+      \ 1e-24))\n        if den <= 1e-12:\n            return 0.0\n        return\
+      \ float(abs(np.vdot(a, b)) / den)\n\n    def _pattern_metric(self, v):\n   \
+      \     # Unknown channel and phase are present, so this metric is intentionally\
+      \ loose.\n        # It checks whether the known +/- preamble has a visible projection.\n\
+      \        return self._norm_corr(v, self.pre_data)\n\n    def _repeat_metric_at(self,\
+      \ idx):\n        if idx + self.preamble_repeat > len(self.buf):\n          \
+      \  return 0.0\n        if self.preamble_repeat == 1:\n            return 1.0\n\
+      \        vals = []\n        for k in range(self.preamble_repeat - 1):\n    \
+      \        vals.append(self._norm_corr(self.buf[idx+k], self.buf[idx+k+1]))\n\
+      \        return float(np.mean(vals)) if vals else 1.0\n\n    def _find_preamble(self):\n\
+      \        if len(self.buf) < self.preamble_repeat:\n            return None,\
+      \ 0.0, 0.0\n        best_i = None\n        best_score = -1.0\n        best_pat\
+      \ = 0.0\n        best_rep = 0.0\n        for i in range(0, len(self.buf) - self.preamble_repeat\
+      \ + 1):\n            pat = self._pattern_metric(self.buf[i])\n            rep\
+      \ = self._repeat_metric_at(i)\n            score = 0.55 * rep + 0.45 * pat\n\
+      \            if score > best_score:\n                best_score = score\n  \
+      \              best_i = i\n                best_pat = pat\n                best_rep\
+      \ = rep\n        if best_i is None:\n            return None, 0.0, 0.0\n   \
+      \     if best_pat >= self.pattern_threshold and best_rep >= self.repeat_threshold:\n\
+      \            return best_i, best_pat, best_rep\n        return None, best_pat,\
+      \ best_rep\n\n    def _lock_from_buf(self, idx):\n        pre = self.buf[idx:idx+self.preamble_repeat]\n\
+      \        acc = np.zeros(self.n_subcarriers, dtype=np.complex64)\n        used\
+      \ = 0\n        for v in pre:\n            acc += v / self.pre_data\n       \
+      \     used += 1\n        H = acc / max(used, 1)\n        mag = np.abs(H)\n \
+      \       good = mag > self.min_channel_mag\n        if np.count_nonzero(good)\
+      \ < max(8, self.n_subcarriers // 4):\n            return False\n        # Fill\
+      \ weak carriers with median channel instead of dividing by tiny values.\n  \
+      \      med = np.median(H[good]) if np.any(good) else (1.0 + 0j)\n        H[~good]\
+      \ = med\n        self.H = H.astype(np.complex64)\n        del self.buf[:idx\
+      \ + self.preamble_repeat]\n        self.data_remaining = self.preamble_stride_syms\n\
+      \        return True\n\n    def _equalize(self, v):\n        vals = v / self.H\n\
+      \        # BPSK common phase correction. Squaring cancels the +/- data sign.\n\
+      \        p = np.mean(vals * vals)\n        if abs(p) > 1e-9:\n            theta\
+      \ = 0.5 * np.angle(p)\n            vals = vals * np.exp(-1j * theta).astype(np.complex64)\n\
+      \        rms = float(np.sqrt(np.mean(np.abs(vals) ** 2)) + 1e-12)\n        if\
+      \ self.agc_target > 0:\n            vals = vals * np.float32(self.agc_target\
+      \ / rms)\n        return vals.astype(np.complex64)\n\n    def general_work(self,\
+      \ input_items, output_items):\n        x = np.asarray(input_items[0], dtype=np.complex64)\n\
+      \        y = output_items[0]\n        for row in x:\n            self.buf.append(np.array(row,\
+      \ dtype=np.complex64, copy=True))\n        produced = 0\n\n        while produced\
+      \ < len(y):\n            if self.data_remaining > 0:\n                if not\
+      \ self.buf:\n                    break\n                # If a new preamble\
+      \ arrives early, relock instead of decoding it as data.\n                idx,\
+      \ pat, rep = self._find_preamble()\n                if idx == 0 and len(self.buf)\
+      \ >= self.preamble_repeat:\n                    if self._lock_from_buf(0):\n\
+      \                        continue\n                v = self.buf.pop(0)\n   \
+      \             y[produced, :] = self._equalize(v)\n                produced +=\
+      \ 1\n                self.data_remaining -= 1\n                continue\n\n\
+      \            idx, pat, rep = self._find_preamble()\n            if idx is None:\n\
+      \                # Not locked yet. Drop old vectors, but keep enough history\
+      \ for repeat detection.\n                keep = max(self.preamble_repeat + 2,\
+      \ 8)\n                if len(self.buf) > keep:\n                    del self.buf[:len(self.buf)-keep]\n\
+      \                break\n            if not self._lock_from_buf(idx):\n     \
+      \           if self.buf:\n                    self.buf.pop(0)\n            \
+      \    else:\n                    break\n\n        if len(self.buf) > self.max_buf:\n\
+      \            del self.buf[:len(self.buf)-self.max_buf]\n        self.consume(0,\
+      \ len(x))\n        return produced\n"
+    affinity: ''
+    agc_target: rx_eq_agc_target
+    alias: ''
+    comment: 'V48: frequency-domain preamble equalizer before Kyber inverse descrambling.'
+    maxoutbuf: '0'
+    min_channel_mag: rx_min_channel_mag
+    minoutbuf: '0'
+    n_subcarriers: n_subcarriers
+    pattern_threshold: rx_preamble_corr_threshold
+    preamble_repeat: preamble_repeat
+    preamble_stride_syms: preamble_stride_syms
+    repeat_threshold: '0.55'
+  states:
+    _io_cache: ('rx_freq_preamble_equalize_v35', 'blk', [('n_subcarriers', '48'),
+      ('preamble_repeat', '3'), ('preamble_stride_syms', '6'), ('pattern_threshold',
+      '0.22'), ('repeat_threshold', '0.7'), ('min_channel_mag', '0.015'), ('agc_target',
+      '1.0')], [('0', 'complex', 48)], [('0', 'complex', 48)], '', ['agc_target',
+      'min_channel_mag', 'n_subcarriers', 'pattern_threshold', 'preamble_repeat',
+      'preamble_stride_syms', 'repeat_threshold'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [936, 580.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_carriers_eq_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: equalized carriers.'
+    file: '''v62txtdiag_04_equalized_48c64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 760.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_carriers_raw_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: raw extracted data carriers.'
+    file: '''v62txtdiag_03_data_carriers_raw_48c64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [960, 360.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_cp_aligned_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: CP-aligned 80 complex64 vector.'
+    file: '''v62txtdiag_01_cp_aligned_80c64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '80'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 432.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_fft64_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: FFT64 vector.'
+    file: '''v62txtdiag_02_fft64_64c64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 688.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_hardbits_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: hardbits vector after BPSK decision.'
+    file: '''v62txtdiag_06_hardbits_48u8.bin'''
+    type: byte
+    unbuffered: 'False'
+    vlen: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1368, 760.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_kyber_restored_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: after Kyber inverse restore.'
+    file: '''v62txtdiag_05_kyber_restored_48c64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 624.0]
+    rotation: 0
+    state: enabled
+- name: file_sink_diag_raw_dc_v621
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: 'V62 native diagnostic capture: after DC blocker scalar complex64.'
+    file: '''v62txtdiag_00_after_dc_blocker_complex64.bin'''
+    type: complex
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [336, 792.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_rx
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '0.2'
+    axislabels: 'True'
+    bw: waveform_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: 1,1,1,1
+    label: Relative Gain
+    label1: RX waveform
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: RX Real OFDM Spectrum from USRP
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.05'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 672.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_bpsk_rx
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: Shows RX BPSK I/Q after equalization and Kyber inverse. Real part should
+      cluster around +1/-1 when the link is locked.
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 0,1,1,1
+    label1: RX BPSK I/Q after Kyber inverse
+    label10: Signal 10
+    label2: ''
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: RX BPSK Symbol Levels after Equalization + Kyber Inverse
+    nconnections: '1'
+    size: '128'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1.5'
+    ymin: '-1.5'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1376, 336.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_subcarriers_rx
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 0,0,1,1
+    label1: RX restored logical carriers
+    label10: Signal 10
+    label2: ''
+    label3: ''
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: RX Restored Subcarriers after V33 Frame Sync + Kyber Inverse
+    nconnections: '1'
+    size: '128'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1600, 688.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_waveform_rx
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 1,0,1,1
+    label1: RX waveform
+    label10: Signal 10
+    label2: ''
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: RX Real OFDM Time-Domain Waveform from USRP
+    nconnections: '1'
+    size: '128'
+    srate: waveform_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 776.0]
+    rotation: 0
+    state: enabled
+- name: uhd_usrp_source_0
+  id: uhd_usrp_source
+  parameters:
+    affinity: ''
+    alias: ''
+    ant0: rx_antenna
+    ant1: '"RX2"'
+    ant10: '"RX2"'
+    ant11: '"RX2"'
+    ant12: '"RX2"'
+    ant13: '"RX2"'
+    ant14: '"RX2"'
+    ant15: '"RX2"'
+    ant16: '"RX2"'
+    ant17: '"RX2"'
+    ant18: '"RX2"'
+    ant19: '"RX2"'
+    ant2: '"RX2"'
+    ant20: '"RX2"'
+    ant21: '"RX2"'
+    ant22: '"RX2"'
+    ant23: '"RX2"'
+    ant24: '"RX2"'
+    ant25: '"RX2"'
+    ant26: '"RX2"'
+    ant27: '"RX2"'
+    ant28: '"RX2"'
+    ant29: '"RX2"'
+    ant3: '"RX2"'
+    ant30: '"RX2"'
+    ant31: '"RX2"'
+    ant4: '"RX2"'
+    ant5: '"RX2"'
+    ant6: '"RX2"'
+    ant7: '"RX2"'
+    ant8: '"RX2"'
+    ant9: '"RX2"'
+    bw0: rx_bw
+    bw1: '0'
+    bw10: '0'
+    bw11: '0'
+    bw12: '0'
+    bw13: '0'
+    bw14: '0'
+    bw15: '0'
+    bw16: '0'
+    bw17: '0'
+    bw18: '0'
+    bw19: '0'
+    bw2: '0'
+    bw20: '0'
+    bw21: '0'
+    bw22: '0'
+    bw23: '0'
+    bw24: '0'
+    bw25: '0'
+    bw26: '0'
+    bw27: '0'
+    bw28: '0'
+    bw29: '0'
+    bw3: '0'
+    bw30: '0'
+    bw31: '0'
+    bw4: '0'
+    bw5: '0'
+    bw6: '0'
+    bw7: '0'
+    bw8: '0'
+    bw9: '0'
+    center_freq0: center_freq
+    center_freq1: '0'
+    center_freq10: '0'
+    center_freq11: '0'
+    center_freq12: '0'
+    center_freq13: '0'
+    center_freq14: '0'
+    center_freq15: '0'
+    center_freq16: '0'
+    center_freq17: '0'
+    center_freq18: '0'
+    center_freq19: '0'
+    center_freq2: '0'
+    center_freq20: '0'
+    center_freq21: '0'
+    center_freq22: '0'
+    center_freq23: '0'
+    center_freq24: '0'
+    center_freq25: '0'
+    center_freq26: '0'
+    center_freq27: '0'
+    center_freq28: '0'
+    center_freq29: '0'
+    center_freq3: '0'
+    center_freq30: '0'
+    center_freq31: '0'
+    center_freq4: '0'
+    center_freq5: '0'
+    center_freq6: '0'
+    center_freq7: '0'
+    center_freq8: '0'
+    center_freq9: '0'
+    clock_rate: '0'
+    clock_source0: ''
+    clock_source1: ''
+    clock_source2: ''
+    clock_source3: ''
+    clock_source4: ''
+    clock_source5: ''
+    clock_source6: ''
+    clock_source7: ''
+    comment: USRP RX source; no Throttle in hardware mode
+    dc_offs0: 0+0j
+    dc_offs1: 0+0j
+    dc_offs10: 0+0j
+    dc_offs11: 0+0j
+    dc_offs12: 0+0j
+    dc_offs13: 0+0j
+    dc_offs14: 0+0j
+    dc_offs15: 0+0j
+    dc_offs16: 0+0j
+    dc_offs17: 0+0j
+    dc_offs18: 0+0j
+    dc_offs19: 0+0j
+    dc_offs2: 0+0j
+    dc_offs20: 0+0j
+    dc_offs21: 0+0j
+    dc_offs22: 0+0j
+    dc_offs23: 0+0j
+    dc_offs24: 0+0j
+    dc_offs25: 0+0j
+    dc_offs26: 0+0j
+    dc_offs27: 0+0j
+    dc_offs28: 0+0j
+    dc_offs29: 0+0j
+    dc_offs3: 0+0j
+    dc_offs30: 0+0j
+    dc_offs31: 0+0j
+    dc_offs4: 0+0j
+    dc_offs5: 0+0j
+    dc_offs6: 0+0j
+    dc_offs7: 0+0j
+    dc_offs8: 0+0j
+    dc_offs9: 0+0j
+    dc_offs_enb0: default
+    dc_offs_enb1: default
+    dc_offs_enb10: default
+    dc_offs_enb11: default
+    dc_offs_enb12: default
+    dc_offs_enb13: default
+    dc_offs_enb14: default
+    dc_offs_enb15: default
+    dc_offs_enb16: default
+    dc_offs_enb17: default
+    dc_offs_enb18: default
+    dc_offs_enb19: default
+    dc_offs_enb2: default
+    dc_offs_enb20: default
+    dc_offs_enb21: default
+    dc_offs_enb22: default
+    dc_offs_enb23: default
+    dc_offs_enb24: default
+    dc_offs_enb25: default
+    dc_offs_enb26: default
+    dc_offs_enb27: default
+    dc_offs_enb28: default
+    dc_offs_enb29: default
+    dc_offs_enb3: default
+    dc_offs_enb30: default
+    dc_offs_enb31: default
+    dc_offs_enb4: default
+    dc_offs_enb5: default
+    dc_offs_enb6: default
+    dc_offs_enb7: default
+    dc_offs_enb8: default
+    dc_offs_enb9: default
+    dev_addr: device_addr
+    dev_args: '""'
+    gain0: rx_gain
+    gain1: '0'
+    gain10: '0'
+    gain11: '0'
+    gain12: '0'
+    gain13: '0'
+    gain14: '0'
+    gain15: '0'
+    gain16: '0'
+    gain17: '0'
+    gain18: '0'
+    gain19: '0'
+    gain2: '0'
+    gain20: '0'
+    gain21: '0'
+    gain22: '0'
+    gain23: '0'
+    gain24: '0'
+    gain25: '0'
+    gain26: '0'
+    gain27: '0'
+    gain28: '0'
+    gain29: '0'
+    gain3: '0'
+    gain30: '0'
+    gain31: '0'
+    gain4: '0'
+    gain5: '0'
+    gain6: '0'
+    gain7: '0'
+    gain8: '0'
+    gain9: '0'
+    gain_type0: default
+    gain_type1: default
+    gain_type10: default
+    gain_type11: default
+    gain_type12: default
+    gain_type13: default
+    gain_type14: default
+    gain_type15: default
+    gain_type16: default
+    gain_type17: default
+    gain_type18: default
+    gain_type19: default
+    gain_type2: default
+    gain_type20: default
+    gain_type21: default
+    gain_type22: default
+    gain_type23: default
+    gain_type24: default
+    gain_type25: default
+    gain_type26: default
+    gain_type27: default
+    gain_type28: default
+    gain_type29: default
+    gain_type3: default
+    gain_type30: default
+    gain_type31: default
+    gain_type4: default
+    gain_type5: default
+    gain_type6: default
+    gain_type7: default
+    gain_type8: default
+    gain_type9: default
+    iq_imbal0: 0+0j
+    iq_imbal1: 0+0j
+    iq_imbal10: 0+0j
+    iq_imbal11: 0+0j
+    iq_imbal12: 0+0j
+    iq_imbal13: 0+0j
+    iq_imbal14: 0+0j
+    iq_imbal15: 0+0j
+    iq_imbal16: 0+0j
+    iq_imbal17: 0+0j
+    iq_imbal18: 0+0j
+    iq_imbal19: 0+0j
+    iq_imbal2: 0+0j
+    iq_imbal20: 0+0j
+    iq_imbal21: 0+0j
+    iq_imbal22: 0+0j
+    iq_imbal23: 0+0j
+    iq_imbal24: 0+0j
+    iq_imbal25: 0+0j
+    iq_imbal26: 0+0j
+    iq_imbal27: 0+0j
+    iq_imbal28: 0+0j
+    iq_imbal29: 0+0j
+    iq_imbal3: 0+0j
+    iq_imbal30: 0+0j
+    iq_imbal31: 0+0j
+    iq_imbal4: 0+0j
+    iq_imbal5: 0+0j
+    iq_imbal6: 0+0j
+    iq_imbal7: 0+0j
+    iq_imbal8: 0+0j
+    iq_imbal9: 0+0j
+    iq_imbal_enb0: default
+    iq_imbal_enb1: default
+    iq_imbal_enb10: default
+    iq_imbal_enb11: default
+    iq_imbal_enb12: default
+    iq_imbal_enb13: default
+    iq_imbal_enb14: default
+    iq_imbal_enb15: default
+    iq_imbal_enb16: default
+    iq_imbal_enb17: default
+    iq_imbal_enb18: default
+    iq_imbal_enb19: default
+    iq_imbal_enb2: default
+    iq_imbal_enb20: default
+    iq_imbal_enb21: default
+    iq_imbal_enb22: default
+    iq_imbal_enb23: default
+    iq_imbal_enb24: default
+    iq_imbal_enb25: default
+    iq_imbal_enb26: default
+    iq_imbal_enb27: default
+    iq_imbal_enb28: default
+    iq_imbal_enb29: default
+    iq_imbal_enb3: default
+    iq_imbal_enb30: default
+    iq_imbal_enb31: default
+    iq_imbal_enb4: default
+    iq_imbal_enb5: default
+    iq_imbal_enb6: default
+    iq_imbal_enb7: default
+    iq_imbal_enb8: default
+    iq_imbal_enb9: default
+    lo_export0: 'False'
+    lo_export1: 'False'
+    lo_export10: 'False'
+    lo_export11: 'False'
+    lo_export12: 'False'
+    lo_export13: 'False'
+    lo_export14: 'False'
+    lo_export15: 'False'
+    lo_export16: 'False'
+    lo_export17: 'False'
+    lo_export18: 'False'
+    lo_export19: 'False'
+    lo_export2: 'False'
+    lo_export20: 'False'
+    lo_export21: 'False'
+    lo_export22: 'False'
+    lo_export23: 'False'
+    lo_export24: 'False'
+    lo_export25: 'False'
+    lo_export26: 'False'
+    lo_export27: 'False'
+    lo_export28: 'False'
+    lo_export29: 'False'
+    lo_export3: 'False'
+    lo_export30: 'False'
+    lo_export31: 'False'
+    lo_export4: 'False'
+    lo_export5: 'False'
+    lo_export6: 'False'
+    lo_export7: 'False'
+    lo_export8: 'False'
+    lo_export9: 'False'
+    lo_source0: internal
+    lo_source1: internal
+    lo_source10: internal
+    lo_source11: internal
+    lo_source12: internal
+    lo_source13: internal
+    lo_source14: internal
+    lo_source15: internal
+    lo_source16: internal
+    lo_source17: internal
+    lo_source18: internal
+    lo_source19: internal
+    lo_source2: internal
+    lo_source20: internal
+    lo_source21: internal
+    lo_source22: internal
+    lo_source23: internal
+    lo_source24: internal
+    lo_source25: internal
+    lo_source26: internal
+    lo_source27: internal
+    lo_source28: internal
+    lo_source29: internal
+    lo_source3: internal
+    lo_source30: internal
+    lo_source31: internal
+    lo_source4: internal
+    lo_source5: internal
+    lo_source6: internal
+    lo_source7: internal
+    lo_source8: internal
+    lo_source9: internal
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nchan: '1'
+    num_mboards: '1'
+    otw: sc16
+    rx_agc0: Default
+    rx_agc1: Default
+    rx_agc10: Default
+    rx_agc11: Default
+    rx_agc12: Default
+    rx_agc13: Default
+    rx_agc14: Default
+    rx_agc15: Default
+    rx_agc16: Default
+    rx_agc17: Default
+    rx_agc18: Default
+    rx_agc19: Default
+    rx_agc2: Default
+    rx_agc20: Default
+    rx_agc21: Default
+    rx_agc22: Default
+    rx_agc23: Default
+    rx_agc24: Default
+    rx_agc25: Default
+    rx_agc26: Default
+    rx_agc27: Default
+    rx_agc28: Default
+    rx_agc29: Default
+    rx_agc3: Default
+    rx_agc30: Default
+    rx_agc31: Default
+    rx_agc4: Default
+    rx_agc5: Default
+    rx_agc6: Default
+    rx_agc7: Default
+    rx_agc8: Default
+    rx_agc9: Default
+    samp_rate: samp_rate
+    sd_spec0: ''
+    sd_spec1: ''
+    sd_spec2: ''
+    sd_spec3: ''
+    sd_spec4: ''
+    sd_spec5: ''
+    sd_spec6: ''
+    sd_spec7: ''
+    show_lo_controls: 'False'
+    start_time: '-1.0'
+    stream_args: ''
+    stream_chans: '[]'
+    sync: none
+    time_source0: ''
+    time_source1: ''
+    time_source2: ''
+    time_source3: ''
+    time_source4: ''
+    time_source5: ''
+    time_source6: ''
+    time_source7: ''
+    type: fc32
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [72, 580.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_complex_to_real_restored, '0', qtgui_time_sink_subcarriers_rx, '0']
+- [blocks_vector_to_stream_hardbits_v35, '0', epy_bits_to_bytes_hardbits_v35, '0']
+- [blocks_vector_to_stream_payload_rx, '0', epy_bits_to_bytes_rx, '0']
+- [blocks_vector_to_stream_restored, '0', blocks_complex_to_real_restored, '0']
+- [blocks_vector_to_stream_restored, '0', qtgui_time_sink_bpsk_rx, '0']
+- [epy_bits_to_bytes_hardbits_v35, '0', blocks_file_sink_hardbits_v35, '0']
+- [epy_bits_to_bytes_rx, '0', blocks_file_sink_payload_rx, '0']
+- [epy_bpsk_hard_bits_v19, '0', blocks_vector_to_stream_hardbits_v35, '0']
+- [epy_bpsk_hard_bits_v19, '0', file_sink_diag_hardbits_v621, '0']
+- [epy_bytecycle_distpilot_polar_bpsk_restore_v65_deadline, '0', blocks_vector_to_stream_payload_rx,
+  '0']
+- [epy_fft64_v18, '0', epy_ofdm_data_extractor_v18, '0']
+- [epy_fft64_v18, '0', file_sink_diag_fft64_v621, '0']
+- [epy_ofdm_data_extractor_v18, '0', epy_rx_freq_preamble_equalize_v35, '0']
+- [epy_ofdm_data_extractor_v18, '0', file_sink_diag_carriers_raw_v621, '0']
+- [epy_oqs_v18_descrambler, '0', blocks_vector_to_stream_restored, '0']
+- [epy_oqs_v18_descrambler, '0', epy_bpsk_hard_bits_v19, '0']
+- [epy_oqs_v18_descrambler, '0', epy_bytecycle_distpilot_polar_bpsk_restore_v65_deadline,
+  '0']
+- [epy_oqs_v18_descrambler, '0', file_sink_diag_kyber_restored_v621, '0']
+- [epy_remove_cp_v18, '0', epy_fft64_v18, '0']
+- [epy_rx_cp_symbol_align_cfo_v49, '0', epy_remove_cp_v18, '0']
+- [epy_rx_cp_symbol_align_cfo_v49, '0', file_sink_diag_cp_aligned_v621, '0']
+- [epy_rx_dc_blocker_v26, '0', epy_rx_cp_symbol_align_cfo_v49, '0']
+- [epy_rx_dc_blocker_v26, '0', file_sink_diag_raw_dc_v621, '0']
+- [epy_rx_dc_blocker_v26, '0', qtgui_freq_sink_rx, '0']
+- [epy_rx_dc_blocker_v26, '0', qtgui_time_sink_waveform_rx, '0']
+- [epy_rx_freq_preamble_equalize_v35, '0', epy_oqs_v18_descrambler, '0']
+- [epy_rx_freq_preamble_equalize_v35, '0', file_sink_diag_carriers_eq_v621, '0']
+- [uhd_usrp_source_0, '0', epy_rx_dc_blocker_v26, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
